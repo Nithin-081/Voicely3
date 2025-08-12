@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Voicely - Real-time AI Translator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <div class="logo">
+
+                <i class="fas fa-microphone-alt"></i>
+
+                <h1>Voicely</h1>
+
+            </div>
+
+            <p class="tagline">Real-time AI Translator - No API Key Required</p>
+
+        </header>
+
+        <div class="translator-card">
+
+            <div class="language-selector">
+
+                <div class="language-box">
+
+                    <label for="source-language">From</label>
+
+                    <select id="source-language">
+
+                        <option value="auto">Detect Language</option>
+
+                        <option value="en">English</option>
+
+                        <option value="es">Spanish</option>
+
+                        <option value="fr">French</option>
+
+                        <option value="de">German</option>
+
+                        <option value="it">Italian</option>
+
+                        <option value="pt">Portuguese</option>
+
+                        <option value="ru">Russian</option>
+
+                        <option value="ja">Japanese</option>
+
+                        <option value="ko">Korean</option>
+
+                        <option value="zh">Chinese</option>
+
+                        <option value="ar">Arabic</option>
+
+                        <option value="hi">Hindi</option>
+
+                    </select>
+
+                </div>
+
+                
+
+                <button class="swap-languages" id="swap-languages" title="Swap Languages">
+
+                    <i class="fas fa-exchange-alt"></i>
+
+                </button>
+
+                
+
+                <div class="language-box">
+
+                    <label for="target-language">To</label>
+
+                    <select id="target-language">
+
+                        <option value="en">English</option>
+
+                        <option value="es">Spanish</option>
+
+                        <option value="fr">French</option>
+
+                        <option value="de">German</option>
+
+                        <option value="it">Italian</option>
+
+                        <option value="pt">Portuguese</option>
+
+                        <option value="ru">Russian</option>
+
+                        <option value="ja">Japanese</option>
+
+                        <option value="ko">Korean</option>
+
+                        <option value="zh">Chinese</option>
+
+                        <option value="ar">Arabic</option>
+
+                        <option value="hi">Hindi</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="translation-area">
+
+                <div class="translation-box">
+
+                    <h3>
+
+                        Original Text
+
+                        <button class="btn btn-outline" id="copy-original" title="Copy Text">
+
+                            <i class="fas fa-copy"></i>
+
+                        </button>
+
+                    </h3>
+
+                    <textarea class="text-area" id="original-text" placeholder="Speak or type text here..."></textarea>
+
+                </div>
+
+                
+
+                <div class="translation-box">
+
+                    <h3>
+
+                        Translated Text
+
+                        <button class="btn btn-outline" id="copy-translation" title="Copy Text">
+
+                            <i class="fas fa-copy"></i>
+
+                        </button>
+
+                    </h3>
+
+                    <textarea class="text-area" id="translated-text" placeholder="Translation will appear here..." readonly></textarea>
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="controls">
+
+                <button class="btn btn-primary" id="speak-btn">
+
+                    <i class="fas fa-microphone"></i>
+
+                    <span>Start Speaking</span>
+
+                </button>
+
+                
+
+                <button class="btn btn-secondary" id="translate-btn">
+
+                    <i class="fas fa-language"></i>
+
+                    <span>Translate Text</span>
+
+                </button>
+
+                
+
+                <button class="btn btn-accent" id="speak-translation-btn">
+
+                    <i class="fas fa-volume-up"></i>
+
+                    <span>Speak Translation</span>
+
+                </button>
+
+                
+
+                <button class="btn btn-outline" id="clear-btn">
+
+                    <i class="fas fa-eraser"></i>
+
+                    <span>Clear</span>
+
+                </button>
+
+                
+
+                <button class="btn btn-outline" id="save-btn">
+
+                    <i class="fas fa-save"></i>
+
+                    <span>Save</span>
+
+                </button>
+
+                
+
+                <button class="btn btn-outline" id="dark-mode-btn">
+
+                    <i class="fas fa-moon"></i>
+
+                    <span>Dark Mode</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="sidebar">
+
+            <div class="tab-container">
+
+                <button class="tab-button active" data-tab="history">History</button>
+
+                <button class="tab-button" data-tab="phrasebook">Phrasebook</button>
+
+            </div>
+
+            
+
+            <div class="tab-content active" id="history-tab">
+
+                <div class="panel">
+
+                    <input type="text" class="search-box" placeholder="Search history..." id="history-search">
+
+                    <div id="history-list"></div>
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="tab-content" id="phrasebook-tab">
+
+                <div class="panel">
+
+                    <input type="text" class="search-box" placeholder="Search phrases..." id="phrasebook-search">
+
+                    <div id="phrasebook-list"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        
+
+        <footer>
+
+            <p>Voicely &copy; 2023 - Real-time AI Translator</p>
+
+        </footer>
+
+    </div>
+
+    
+
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
